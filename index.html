@@ -9,12 +9,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth-locked">
+<div class="auth-screen" id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">🌿</div>
+    <div class="eyebrow">عَالَمُنَا الْجَمِيلُ • RUANG BELAJAR</div>
+    <h1 id="authTitle">Selamat Datang!</h1>
+    <p class="auth-lead">Masuk untuk mulai belajar Bahasa Arab tentang lingkungan.</p>
+    <div class="auth-tabs"><button class="auth-tab active" data-mode="login">Masuk</button><button class="auth-tab" data-mode="register">Daftar Siswa</button></div>
+    <form id="authForm">
+      <label>Nama lengkap <input id="authName" autocomplete="name" placeholder="Nama siswa" /></label>
+      <label>Email / username <input id="authEmail" type="text" required autocomplete="username" placeholder="contoh: siswa@email.com" /></label>
+      <label>Kata sandi <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter" /></label>
+      <button class="btn primary auth-submit" type="submit" id="authSubmit">Masuk ke Website →</button>
+    </form>
+    <p class="auth-message" id="authMessage" aria-live="polite"></p>
+    <p class="auth-note">Mode akun demo: data akun disimpan di browser/perangkat ini. Jangan gunakan kata sandi pribadi.</p>
+    <div class="demo-login"><b>Akun guru demo</b><br>Username: <code>guru</code> &nbsp; Kata sandi: <code>Guru123!</code></div>
+  </div>
+</div>
+<div class="user-bar" id="userBar" hidden><span id="userGreeting"></span><button id="logoutBtn" class="btn light">Keluar</button></div>
+
 <header class="topbar">
   <a class="brand" href="#home"><span class="brand-icon">🌿</span><span>عَالَمُنَا الْجَمِيلُ<small>Dunia Kita yang Indah</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
   <nav id="nav">
-    <a href="#home">Beranda</a><a href="#tujuan">Tujuan</a><a href="#mufradat">Mufradat</a><a href="#hiwar">Hiwar</a><a href="#qiraah">Qira'ah</a><a href="#tarkib">Tarkib</a><a href="#latihan">Latihan</a>
+    <a href="#home">Beranda</a><a href="#tujuan">Tujuan</a><a href="#mufradat">Mufradat</a><a href="#hiwar">Hiwar</a><a href="#qiraah">Qira'ah</a><a href="#tarkib">Tarkib</a><a href="#latihan">Latihan</a><a href="#dashboard" id="teacherNav" hidden>Dashboard Guru</a>
   </nav>
   <button class="sound-toggle" id="musicToggle" title="Musik latar">♫ <span>Musik: Mati</span></button>
 </header>
@@ -40,6 +60,7 @@
   </div>
 </section>
 
+<section class="section teacher-dashboard" id="dashboard" hidden><div class="section-heading"><span class="eyebrow">AREA PENGAJAR</span><h2>Dashboard Guru 👩‍🏫</h2><p>Daftar akun siswa yang terdaftar pada browser ini.</p></div><div class="student-list" id="studentList"></div></section>
 <section class="section goals" id="tujuan">
   <div class="section-heading"><span class="eyebrow">01 • ARAH BELAJAR</span><h2>Tujuan Pembelajaran 🎯</h2><p>Setelah belajar, kamu diharapkan mampu:</p></div>
   <div class="goal-grid">

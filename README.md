@@ -56,3 +56,14 @@ Musik latar dibuat sebagai nada sederhana dari Web Audio API dan hanya aktif set
 - Tambah/edit kosakata pada array `vocab` di `script.js`.
 - Ubah warna dan layout di `style.css`.
 - Ubah materi percakapan, bacaan, contoh, atau kuis pada bagian data terkait di `script.js`.
+
+
+## Login siswa dan guru (mode demo)
+Website sekarang memiliki halaman masuk, pendaftaran siswa, tombol keluar, dan dashboard guru untuk melihat akun serta skor kuis siswa.
+
+**Akun guru demo:** username `guru` dan kata sandi `Guru123!`. Siswa dapat membuat akun melalui tab **Daftar Siswa**.
+
+**Penting:** versi ini menyimpan akun dan kata sandi di `localStorage` browser. Ini hanya cocok untuk demonstrasi di satu perangkat/browser, bukan untuk data siswa sungguhan atau penggunaan publik yang aman. Akun yang dibuat di HP/laptop berbeda tidak saling terhubung dan guru hanya melihat akun dari browser yang sama. Untuk penggunaan sekolah sungguhan, hubungkan autentikasi dan database server (misalnya Supabase) dengan aturan keamanan/RLS; jangan gunakan akun demo ini sebagai sistem keamanan.
+
+## Memperbarui deployment Vercel
+Upload/commit file `index.html`, `style.css`, `script.js`, dan `README.md` yang baru ke repository GitHub yang sama. Vercel akan menjalankan deployment otomatis. Pastikan Framework Preset **Other** dan Build Command kosong.
